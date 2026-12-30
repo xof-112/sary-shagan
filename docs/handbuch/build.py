@@ -5,8 +5,7 @@
 
 Quellen:
     kapitel.html   der Text, Kapitel getrennt durch <!--KAPITEL id=… gruppe=… titel=…-->
-    style.html     Hausstil (wie Taurids, Theme „Kante“), unverändert übernommen
-    vorlesen.html  Vorlese-Baustein, unverändert übernommen (Handbuch-Leitfaden)
+    stil_3f4.py    3F4-Gestaltung wie Collagé und das 3F4-Lab Workbook; CSS und Script in 3f4/
     wirkung.tsv    Kurzbeschreibung je Parameter für den Anhang
 
 Erzeugt wird, was sich erzeugen lässt (Leitfaden: „Was sich erzeugen lässt, wird erzeugt“):
@@ -26,6 +25,8 @@ import json
 import os
 import re
 import sys
+
+from stil_3f4 import from_page
 
 from PIL import Image
 
@@ -181,13 +182,14 @@ page = ('<!doctype html>\n<html lang="de">\n<head>\n<meta charset="utf-8">\n'
         '<link rel="preconnect" href="https://fonts.googleapis.com">\n'
         '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
         '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">\n'
-        + read(os.path.join(HERE, 'style.html')) + '\n</head>\n<body>\n<div class="wrap">\n' + head
+        + '\n</head>\n<body>\n<div class="wrap">\n' + head
         + '\n\n<nav id="inhalt" class="toc" aria-label="Inhalt"><p class="eyebrow">Inhalt</p>\n' + '\n'.join(toc) + '\n</nav>\n\n<section>\n'
         + body + '\n</section>\n\n'
         + '<footer>Stand: Sary-Shagan v%s, VCV-Modul 3F4-SaryShagan %s, %s · Anhang und Display-Bilder aus dem Plug-in erzeugt '
           '(<code>test/host.cpp --list / --render</code>, <code>vcv/test/host_test.cpp</code>, <code>docs/handbuch/build.py</code>) · '
           'Quelltext: <a href="https://github.com/xof-112/sary-shagan" target="_blank" rel="noopener">github.com/xof-112/sary-shagan</a> · '
           '<a href="#inhalt">↑ zum Inhalt</a></footer>\n</div>\n\n' % (VER, VCV, DATUM)
-        + read(os.path.join(HERE, 'vorlesen.html')) + '\n</body>\n</html>\n')
+        + '\n</body>\n</html>\n')
+page = from_page(page)  # Gestaltung: stil_3f4.py, 3f4/
 open(OUT, 'w', encoding='utf-8').write(page)
 print('%s: %d Kapitel, %d Parameter, %.0f KB' % (os.path.relpath(OUT, ROOT), len(chapters), len(params), len(page) / 1024))

@@ -15,7 +15,7 @@ Vorher früherer Name: **Grando** (bis v0.3, GUID `XoGr`, Slug `3F4-Grando`). Je
 - Bedienung folgt der Hardware Mesa: vier Seiten INPUT/SPACE/TONE/MOD zu je drei Potis; 10 CV-Eingänge ±5 V = ganzer Weg, zum Regler addiert.
 - Display: Elemente grob über ihrem Bedienelement verortet (WET-Pegel mittig unter Poti C, `FINE <NAME> wert` rechts in CAPS). MOD-Shape als Wellenbild mit drei Grundform-Icons.
 - VCV-Panel: Hausstil 3F4 (`vcv/style/`), IN/OUT waagerecht unten. Positionen nur in `vcv/panel_def.py` ändern (erzeugt SVG und `panel_layout.hpp`).
-- Handbuch nach xofs **Handbuch-Leitfaden** (Kapitelfolge Einstieg → Spielen → eigene Gruppe → Praxis → Nachschlagen; letzte sechs Kapitel fest; Du-Form; Parameter *kursiv*, Bedienelemente **fett**; Dezimalkomma; Rezepte mit `.patch`-Kasten; Prüfstand, Checklisten, Versionshistorie neueste oben). Stil 1:1 wie die Geschwister-Handbücher (Taurids, Theme „Kante“, `docs/handbuch/style.html`, Vorlese-Baustein `vorlesen.html`).
+- Handbuch nach xofs **Handbuch-Leitfaden** (Kapitelfolge Einstieg → Spielen → eigene Gruppe → Praxis → Nachschlagen; letzte sechs Kapitel fest; Du-Form; Parameter *kursiv*, Bedienelemente **fett**; Dezimalkomma; Rezepte mit `.patch`-Kasten; Prüfstand, Checklisten, Versionshistorie neueste oben). Stil: 3F4-Gestaltung wie Collagé (`docs/handbuch/stil_3f4.py`, CSS und Script in `docs/handbuch/3f4/`), setzt `build.py` automatisch um.
 
 ## Version erhöhen – alle Stellen
 
