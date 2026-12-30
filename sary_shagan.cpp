@@ -32,7 +32,7 @@
 #include "sary_shagan_dsp.h"
 
 // Plug-in version (handbook, release notes). The VCV module has its own number in vcv/plugin.json.
-#define SARY_SHAGAN_VERSION "0.4"
+#define SARY_SHAGAN_VERSION "0.4.1"
 
 using namespace sary;
 
@@ -724,10 +724,32 @@ static void setupUi(_NT_algorithm* self, _NT_float3& pots) {
     }
 }
 
+// Black text on a bright box. The disting NT does not show text in colour 0 (nt_emu and the VCV module do). On the NT:
+// clear the box in screen memory, draw the text bright, then invert the box. One byte holds two pixels; whole bytes only,
+// so their order does not matter (the box may grow by one pixel on either side).
+#if defined( __arm__ )
+static void screenBox( int x0, int y0, int x1, int y1, bool invert )
+{
+	for ( int y=y0; y<=y1; ++y )
+		for ( int k=x0>>1; k<=x1>>1; ++k )
+			if ( y >= 0 && y < 64 && k >= 0 && k < 128 ) { uint8_t& b = NT_screen[ y * 128 + k ]; b = invert ? (uint8_t)~b : 0; }
+}
+#endif
+static void drawInverted( int x0, int y0, int x1, int y1, int tx, int ty, const char* str, _NT_textAlignment align )
+{
+#if defined( __arm__ )
+	screenBox( x0, y0, x1, y1, false );
+	NT_drawText( tx, ty, str, 15, align );
+	screenBox( x0, y0, x1, y1, true );
+#else
+	NT_drawShapeI( kNT_rectangle, x0, y0, x1, y1, 15 );
+	NT_drawText( tx, ty, str, 0, align );
+#endif
+}
+
 static void drawChip(int x, int y, int w, const char* s, bool on) {
     if (on) {
-        NT_drawShapeI(kNT_rectangle, x, y - 8, x + w, y + 1, 15);
-        NT_drawText(x + w / 2 + 1, y, s, 0, kNT_textCentre);
+        drawInverted(x, y - 8, x + w, y + 1, x + w / 2 + 1, y, s, kNT_textCentre);
     } else {
         NT_drawText(x + w / 2 + 1, y, s, 6, kNT_textCentre);
     }
