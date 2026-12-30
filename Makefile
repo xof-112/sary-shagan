@@ -18,9 +18,11 @@ VCV_VERSION := $(shell python3 -c "import json;print(json.load(open('vcv/plugin.
 
 all: plugins/sary_shagan.o
 
-plugins/sary_shagan.o: sary_shagan.cpp sary_shagan_dsp.h
+plugins/sary_shagan.o: sary_shagan.cpp sary_shagan_dsp.h hot_code.txt place_dram.py
 	mkdir -p plugins
-	arm-none-eabi-c++ -std=c++17 -mcpu=cortex-m7 -mfpu=fpv5-d16 -mfloat-abi=hard -mthumb -fno-rtti -fno-exceptions -O2 -fPIC -Wall -I$(INCLUDE_PATH) -c -o $@ $<
+	arm-none-eabi-c++ -std=c++17 -mcpu=cortex-m7 -mfpu=fpv5-d16 -mfloat-abi=hard -mthumb -fno-rtti -fno-exceptions -O2 -fPIC -ffunction-sections -fdata-sections -Wall -I$(INCLUDE_PATH) -c -o plugins/sary_shagan.tmp $<
+	python3 place_dram.py hot_code.txt plugins/sary_shagan.tmp
+	arm-none-eabi-ld -r --force-group-allocation -o $@ plugins/sary_shagan.tmp && rm -f plugins/sary_shagan.tmp
 
 # Simulation ohne Hardware: DSP, Bedienung, Display
 test: test/host

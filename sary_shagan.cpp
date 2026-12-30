@@ -32,7 +32,7 @@
 #include "sary_shagan_dsp.h"
 
 // Plug-in version (handbook, release notes). The VCV module has its own number in vcv/plugin.json.
-#define SARY_SHAGAN_VERSION "0.4.1"
+#define SARY_SHAGAN_VERSION "0.4.2"
 
 using namespace sary;
 
