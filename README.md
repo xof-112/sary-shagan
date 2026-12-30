@@ -15,7 +15,7 @@ Gebaut gegen distingNT_API v14 (Submodul, Commit 6975a63). 35 Parameter.
 ## Installation
 
 - **NT:** `release/sary_shagan.o` nach `programs/plug-ins/` auf die microSD-Karte, NT neu starten, Algorithmus **Sary-Shagan** hinzufügen.
-- **VCV Rack, natives Modul:** `release/3F4-SaryShagan-2.1.0-win-x64.zip` nach `%LOCALAPPDATA%\Rack2\plugins-win-x64\` entpacken (Ordner `3F4-SaryShagan`), Rack neu starten, **3F4 → Sary-Shagan**. Details und Panel: [`vcv/README.md`](vcv/README.md).
+- **VCV Rack, natives Modul:** `release/3F4-SaryShagan-2.1.1-win-x64.zip` nach `%LOCALAPPDATA%\Rack2\plugins-win-x64\` entpacken (Ordner `3F4-SaryShagan`), Rack neu starten, **3F4 → Sary-Shagan**. Details und Panel: [`vcv/README.md`](vcv/README.md).
 - **VCV Rack über nt_emu (Windows):** `release/sary_shagan.dll` nach `%LOCALAPPDATA%\Rack2\disting-nt-plugins\`, in nt_emu laden.
 
 ## Bauen
@@ -141,7 +141,7 @@ Delay-Speicher im DRAM: ~790 KB bei 48 kHz, ~1,6 MB bei 96 kHz. Eingangs-Allpäs
 - `emu/testhost.cpp` unter Wine: DLL lädt über die Brücke, Hall, Bedienung und Zeichnen laufen (zuletzt 24.10.2026).
 - `make -C vcv/test`: 25 Prüfungen des NT-Hosts mit dem echten Plug-in.
 
-**Noch nicht auf echter Hardware und nicht in echtem VCV Rack gelaufen.** Die CPU-Last am NT ist nicht gemessen.
+**Lädt am disting NT (v0.4.1, 30.12.2026), noch nicht in echtem VCV Rack gelaufen.** Die CPU-Last am NT ist nicht gemessen.
 
 ## Dank
 

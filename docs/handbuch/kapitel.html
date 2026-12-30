@@ -3,7 +3,7 @@
   <h1>Sary-Shagan – Handbuch</h1>
   <p class="lede">Sary-Shagan ist ein Plattenhall nach Jon Dattorro für den Expert Sleepers disting NT: eine offene Portierung von Plateau (Valley Audio), bedient wie dessen Hardware-Nachfolger Mesa. Dieses Handbuch erklärt Installation, ersten Patch, Bedienung am NT und in VCV Rack, alle Parameter und sieben Rezepte.</p>
   <div class="facts"><span>In L/R · Out L/R</span><span>Dattorro-Tank aus Plateau</span><span>4 Seiten × 3 Potis</span><span>Bipolare Filter vor und im Hall</span><span>Dry/Wet als Überblendung</span><span>Freeze · Clear</span><span>Tuned Mode, Size-CV 1 V/Okt.</span><span>10 CV-Eingänge + 2 Gates</span><span>Pre-delay bis 500 ms</span><span>{{NPAR}} Parameter</span><span>VCV-Modul 24 HP</span></div>
-  <span class="chip chip-now">Stand {{DATUM}} · v{{VER}} · VCV-Modul {{VCV}} · gebaut und in der Simulation geprüft; in VCV Rack und am NT noch nicht ausprobiert</span>
+  <span class="chip chip-now">Stand {{DATUM}} · v{{VER}} · VCV-Modul {{VCV}} · läuft am disting NT; in VCV Rack noch nicht ausprobiert</span>
 </header>
 
 <!--KAPITEL id="ueberblick" gruppe="Einstieg" titel="Überblick"-->
@@ -357,7 +357,7 @@
   <p>Alle Parameter werden mit dem Patch gespeichert, nach Namen wie in einem NT-Preset. Der Inhalt des Halls wird nicht gespeichert. Bei einem Wechsel der Sample-Rate baut das Modul den Hall neu auf und behält die Einstellungen.</p>
 
 <!--KAPITEL id="grenzen" gruppe="Nachschlagen" titel="Grenzen und Stand der Prüfung"-->
-  <p>Sary-Shagan v{{VER}} ist gebaut und in der Simulation geprüft, als NT-Plug-in, als nt_emu-DLL und als VCV-Modul. In VCV Rack und auf echter NT-Hardware lief es noch nicht. Das ist der wichtigste offene Punkt.</p>
+  <p>Sary-Shagan v{{VER}} ist gebaut und in der Simulation geprüft, als NT-Plug-in, als nt_emu-DLL und als VCV-Modul. Am echten disting NT lädt es und die Anzeige stimmt (v0.4.1, 30.12.2026); die Checkliste unten ist dort noch nicht abgearbeitet. In VCV Rack lief es noch nicht.</p>
   <h3 id="anders-als-das-vorbild">Anders als das Vorbild</h3>
   <ul class="lst">
     <li><b>Sample-Rate im Tank:</b> Plateau rechnet den Tank intern immer mit 44,1 kHz; bei 48 kHz klingt es dadurch einen rund 9 % kleineren, helleren Raum. Sary-Shagan skaliert richtig und klingt bei jeder Rate wie Plateau bei 44,1 kHz. Auch die LFOs folgen der echten Rate.</li>
@@ -384,11 +384,12 @@
     <tr><th>Prüfung</th><th>Ergebnis</th><th>Version</th></tr>
     <tr><td>Simulation (<code>test/host.cpp</code>, 65 Prüfungen: Impulsantwort, Dry/Wet, Input level −inf, Stabilität 60 s bei maximalem Decay, Freeze per Gate momentan und Latch, Clear, Tuned mit Size-CV 1 V/Okt., CV-Summe und Begrenzung, bipolare Filter, 200 Parameteränderungen im Lauf, Bedienung, alle Bildschirme in den Display-Grenzen)</td><td>bestanden</td><td>v{{VER}}</td></tr>
     <tr><td>Vergleich mit dem Original (<code>make compare</code> gegen ValleyRackFree, vier Einstellungen)</td><td>83–101 dB Abstand ohne, 36 dB mit Modulation</td><td>v{{VER}}</td></tr>
-    <tr><td>ARM-Build <code>sary_shagan.o</code> (Cortex-M7, -O2)</td><td>ohne Warnungen, rund 29 KB; offen nur NT-API und <code>expf</code></td><td>v{{VER}}</td></tr>
+    <tr><td>ARM-Build <code>sary_shagan.o</code> (Cortex-M7, -O2)</td><td>ohne Warnungen; rund 8,5 KB schneller Codespeicher (ITC), weitere 11 KB Code im DRAM; offen nur Funktionen, die der NT kennt</td><td>v{{VER}}</td></tr>
     <tr><td>NT-Host mit dem echten Plug-in (<code>vcv/test/host_test.cpp</code>, 25 Prüfungen: Klang, Abholen, Encoder, Tasten, Buchsen, Menü, Speichern, zwei Instanzen)</td><td>bestanden</td><td>v{{VER}}, VCV {{VCV}}</td></tr>
     <tr><td>VCV-Modul 3F4-SaryShagan, Windows x64 (MinGW, Rack 2.6.4-Header)</td><td>gebaut, braucht nur <code>libRack.dll</code> und Windows; in Rack noch nicht ausprobiert</td><td>VCV {{VCV}}</td></tr>
     <tr><td>nt_emu (<code>sary_shagan.dll</code>)</td><td>gebaut; Ladetest unter Wine am 24.10.2026 bestanden, in nt_emu noch nicht ausprobiert</td><td>v{{VER}}</td></tr>
-    <tr><td>disting NT Hardware</td><td>nicht getestet</td><td>–</td></tr>
+    <tr><td>Klangvergleich v0.4.1 gegen v0.4.2 (die Dateien für den NT, im ARM-Emulator, acht Durchläufe)</td><td>bitgleich</td><td>v0.4.2</td></tr>
+    <tr><td>disting NT Hardware (Firmware 1.20.1)</td><td>lädt, Anzeige lesbar</td><td>v0.4.1</td></tr>
   </table></div>
   <h3 id="rack-checkliste">Checkliste im Rack</h3>
   <ul class="lst">
@@ -402,7 +403,7 @@
   </ul>
   <h3 id="hardware-checkliste">Hardware-Checkliste</h3>
   <ul class="lst">
-    <li>☐ Plug-in lädt, Algorithmus erscheint als Sary-Shagan</li>
+    <li>☑ Plug-in lädt, Algorithmus erscheint als Sary-Shagan</li>
     <li>☐ CPU-Last eines Slots bei 48 und 96 kHz, mit und ohne Modulation</li>
     <li>☐ Speicherbedarf: rund 790 KB DRAM bei 48 kHz, 1,6 MB bei 96 kHz, 6 KB DTC</li>
     <li>☐ Bedienung über Potis (Abholen), Encoder, Taste 3 halten und Taste 4</li>
@@ -419,6 +420,8 @@
   <p>Neueste Version oben. Das VCV-Modul hat eigene Nummern; es enthält das NT-Plug-in selbst.</p>
   <div class="tbl"><table>
     <tr><th>Version</th><th>Datum</th><th>Was dazukam</th></tr>
+    <tr><td>v0.4.2, VCV 2.1.1</td><td>30.12.2026</td><td>Braucht am NT nur noch 8,5 statt 19 KB schnellen Codespeicher. Klang und Bedienung unverändert.</td></tr>
+    <tr><td>v0.4.1</td><td>30.12.2026</td><td>Die gewählte Seite in der Kopfzeile ist am NT lesbar (schwarze Schrift zeigte er nicht an).</td></tr>
     <tr><td>v0.4, VCV 2.1.0</td><td>21.11.2026</td><td>Eigenes Repo <code>xof-112/sary-shagan</code> mit Submodulen, Build für alle drei Fassungen, Parameterliste für den Anhang, dieses Handbuch.</td></tr>
     <tr><td>v0.4, VCV 2.1.0</td><td>24.10.2026</td><td>Umbenannt von Grando in Sary-Shagan (neue Kennung, VCV-Slug <code>3F4-SaryShagan</code>). Mod shape als Wellenbild mit den drei Grundformen; Fußzeile mit WET-Pegel in der Mitte und FINE rechts; IN/OUT am VCV-Panel waagerecht unten; Auslieferung als ZIP.</td></tr>
     <tr><td>v0.3, VCV 2.1.0</td><td>24.10.2026</td><td>Bedienung und CV-Eingänge nach Mesa: vier Seiten INPUT/SPACE/TONE/MOD, Input level, bipolare Filter, Dry/Wet, zehn CV-Eingänge ±5 V, Freeze- und Clear-Gate, Size-CV als Tonhöhe im Tuned Mode, Freeze halten oder umschalten, Encoder R als Feinabstimmung, weiche Begrenzung ab Werk an, CLIP-Anzeige. VCV-Modul 24 HP mit Buchsenfeld nach Mesa.</td></tr>

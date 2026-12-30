@@ -28,6 +28,7 @@ Vorher früherer Name: **Grando** (bis v0.3, GUID `XoGr`, Slug `3F4-Grando`). Je
 ## Prüfen
 
 - `make test` (65 Prüfungen), `make compare` (83–101 dB ohne, ~36 dB mit Modulation), `make -C vcv/test` (25 Prüfungen), `make render`.
+- `hot_code.txt` nennt den Code, der im schnellen Speicher des NT bleibt; `place_dram.py` legt beim Bauen den Rest ins DRAM. Neue Funktionen, die je Sample oder Block laufen, dort eintragen.
 - ARM-Build muss ohne Warnungen bleiben; aus libm nur `expf` (keine `sinf`, `exp2f`, `log` am NT).
 - Neue Parameter: Text in `docs/handbuch/wirkung.tsv` ergänzen, sonst bricht `build.py` ab.
 - nt_emu-Ladetest: `emu/testhost.cpp` unter Wine (am 21.11.2026 lief Wine in der Bauumgebung nicht; zuletzt bestanden 24.10.2026).
@@ -40,5 +41,5 @@ Vorher früherer Name: **Grando** (bis v0.3, GUID `XoGr`, Slug `3F4-Grando`). Je
 
 ## Offen
 
-- Noch nie in echtem VCV Rack, nt_emu oder auf NT-Hardware gelaufen → Checklisten im Handbuch, Kapitel „Grenzen und Stand der Prüfung“.
+- Lädt am NT (v0.4.1, 30.12.2026). Noch nie in echtem VCV Rack oder nt_emu gelaufen → Checklisten im Handbuch, Kapitel „Grenzen und Stand der Prüfung“.
 - CPU-Last am NT unbekannt. Mesas *Reverse* nicht umgesetzt (neue DSP). Keine Werks-Presets.

@@ -8,7 +8,7 @@ Lizenz GPL-3.0-or-later wie Plateau. Plateau © 2018–2023 Dale Johnson, Portie
 
 ## Installieren
 
-Mit dem fertigen Paket: `release/3F4-SaryShagan-2.1.0-win-x64.zip` nach `%LOCALAPPDATA%\Rack2\plugins-win-x64\` entpacken, sodass dort der Ordner `3F4-SaryShagan` liegt (mit `plugin.dll` und `plugin.json` direkt darin), und Rack neu starten. Das Modul steht dann unter **3F4 → Sary-Shagan**. Eine ältere Fassung (Ordner oder .vcvplugin) vorher entfernen.
+Mit dem fertigen Paket: `release/3F4-SaryShagan-2.1.1-win-x64.zip` nach `%LOCALAPPDATA%\Rack2\plugins-win-x64\` entpacken, sodass dort der Ordner `3F4-SaryShagan` liegt (mit `plugin.dll` und `plugin.json` direkt darin), und Rack neu starten. Das Modul steht dann unter **3F4 → Sary-Shagan**. Eine ältere Fassung (Ordner oder .vcvplugin) vorher entfernen.
 
 Selbst bauen (MSYS2 MinGW 64 oder Linux/macOS, Rack SDK 2.x):
 

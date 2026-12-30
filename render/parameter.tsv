@@ -1,4 +1,4 @@
-V	0.4	35
+V	0.4.2	35
 P	Input	Input level	-inf dB … +2.5 dB	0.0 dB
 P	Input	Pre-delay	0 ms … 500 ms	0 ms
 P	Input	Diffuse input	Off · On	On
